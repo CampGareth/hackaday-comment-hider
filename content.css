@@ -1,0 +1,72 @@
+.hch-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  margin: 4px 0;
+}
+
+.hch-hidden {
+  background: #f0f0f0;
+  border-left: 3px solid #bbb;
+  color: #777;
+}
+
+.hch-loading {
+  background: #f5f8ff;
+  border-left: 3px solid #8ab4f8;
+  color: #555;
+}
+
+.hch-loading .hch-label::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #8ab4f8;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: hch-spin 0.7s linear infinite;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+@keyframes hch-spin {
+  to { transform: rotate(360deg); }
+}
+
+.hch-summary {
+  background: #f0f7f0;
+  border-left: 3px solid #6abf6a;
+  color: #444;
+}
+
+.hch-summary q {
+  font-style: italic;
+  quotes: '\201C' '\201D';
+}
+
+.hch-error {
+  background: #fff5f5;
+  border-left: 3px solid #e88;
+  color: #a33;
+}
+
+.hch-show-btn {
+  margin-left: auto;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: #fff;
+  color: #555;
+  flex-shrink: 0;
+}
+
+.hch-show-btn:hover {
+  background: #eee;
+}

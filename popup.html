@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hackaday Comment Hider</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Hackaday Comment Hider</h1>
+
+  <section>
+    <h2>Blocked Users</h2>
+    <div class="add-row">
+      <input type="text" id="new-user" placeholder="Enter username…" autocomplete="off" spellcheck="false">
+      <button id="add-btn">Add</button>
+    </div>
+    <ul id="blocked-list"></ul>
+    <p id="empty-msg" class="muted">No users blocked yet.</p>
+  </section>
+
+  <section>
+    <h2>Comment Mode</h2>
+    <label class="radio-label">
+      <input type="radio" name="mode" value="hide">
+      Hide comments entirely
+    </label>
+    <label class="radio-label">
+      <input type="radio" name="mode" value="summarise">
+      Summarise to 10 words (AI)
+    </label>
+  </section>
+
+  <section id="ai-section" class="hidden">
+    <h2>AI Settings</h2>
+    <div class="field">
+      <label for="ai-backend">Provider</label>
+      <select id="ai-backend">
+        <option value="on-device">On-device (no API key needed)</option>
+        <option value="claude">Claude (Anthropic)</option>
+        <option value="openai">OpenAI</option>
+      </select>
+    </div>
+    <div id="api-key-section" class="hidden">
+      <div class="field">
+        <label for="api-key">API Key</label>
+        <input type="password" id="api-key" placeholder="Paste your API key…" autocomplete="off">
+      </div>
+      <button id="save-key-btn">Save API Key</button>
+      <p id="key-saved-msg" class="muted hidden">Saved.</p>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
